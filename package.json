@@ -1,0 +1,13 @@
+{
+  "name": "tidenote-forge-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tidenote — Deterministic Jira-to-Confluence & Slack/Teams Release Notes Digest (Runs on Atlassian Forge, 0-LLM, Zero Data Egress)",
+  "scripts": {
+    "test": "node tests/tidenote.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/resolver": "^1.6.0"
+  }
+}
