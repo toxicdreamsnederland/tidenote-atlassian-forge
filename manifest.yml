@@ -1,0 +1,30 @@
+modules:
+  trigger:
+    - key: tid-version-released
+      function: releaseHandler
+      events:
+        - avi:jira:released:version
+  jira:adminPage:
+    - key: tid-admin-config
+      title: Tidenote Release Digest
+      resource: admin-ui
+      resolver:
+        function: configResolver
+  function:
+    - key: releaseHandler
+      handler: index.onVersionReleased
+    - key: configResolver
+      handler: index.configResolver
+resources:
+  - key: admin-ui
+    path: static/admin
+permissions:
+  scopes:
+    - read:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/tidenote-replace-with-forge-register-id
